@@ -1,0 +1,74 @@
+/* Pixel: Spielautomat. --p ist ein Pixel der Knöpfe; alles bewegt sich nur in ganzen Schritten */
+:root {
+  --p: calc(1.15 * var(--u));
+  --dot: #fdeed4;
+  background: #0d0d10;
+}
+.bier { display: block; }
+.funke { display: block; }
+
+main { padding: calc(3 * var(--u) + env(safe-area-inset-top)) calc(3 * var(--u)) calc(2 * var(--u)); }
+header { text-align: center; }
+.bier { width: calc(31 * var(--u)); margin: 0 auto calc(-1 * var(--u)); translate: calc(2.5 * var(--u)); }
+.playing .bier { animation: hops .24s steps(1) infinite; }
+@keyframes hops { 0% { translate: calc(2.5 * var(--u)) calc(-3 * var(--u)); } 50% { translate: calc(2.5 * var(--u)) 0; } }
+.funke { position: absolute; width: calc(7 * var(--u)); animation: funkeln 2.4s steps(1) infinite; }
+.funke.f1 { left: 17%; top: 20%; }
+.funke.f2 { left: 9%; top: 40%; width: calc(5 * var(--u)); animation-delay: -.6s; }
+.funke.f3 { right: 15%; top: 14%; animation-delay: -1.3s; }
+.funke.f4 { right: 8%; top: 38%; width: calc(5 * var(--u)); animation-delay: -1.8s; }
+.playing .funke { animation-duration: .4s; }
+@keyframes funkeln { 0%, 100% { scale: 1; } 40% { scale: .6; } 55% { scale: 0; } 70% { scale: .6; } }
+h1 { color: #fdeed4; font: calc(38 * var(--u))/.8 Jersey, monospace; }
+
+.pads { gap: calc(3 * var(--u)); padding-top: calc(3 * var(--u)); }
+button {
+  --face: #ff5142;
+  --side: #a62c22;
+  --ink: #0d0d10;
+  --d: 0px;
+  background: linear-gradient(var(--side) 0 0) 0 100% / 100% calc(3 * var(--p) - var(--d)) no-repeat var(--face);
+  clip-path: polygon(
+    calc(2 * var(--p)) var(--d), calc(100% - 2 * var(--p)) var(--d),
+    calc(100% - 2 * var(--p)) calc(var(--d) + var(--p)), calc(100% - var(--p)) calc(var(--d) + var(--p)),
+    calc(100% - var(--p)) calc(var(--d) + 2 * var(--p)), 100% calc(var(--d) + 2 * var(--p)),
+    100% calc(100% - 2 * var(--p)), calc(100% - var(--p)) calc(100% - 2 * var(--p)),
+    calc(100% - var(--p)) calc(100% - var(--p)), calc(100% - 2 * var(--p)) calc(100% - var(--p)),
+    calc(100% - 2 * var(--p)) 100%, calc(2 * var(--p)) 100%,
+    calc(2 * var(--p)) calc(100% - var(--p)), var(--p) calc(100% - var(--p)),
+    var(--p) calc(100% - 2 * var(--p)), 0 calc(100% - 2 * var(--p)),
+    0 calc(var(--d) + 2 * var(--p)), var(--p) calc(var(--d) + 2 * var(--p)),
+    var(--p) calc(var(--d) + var(--p)), calc(2 * var(--p)) calc(var(--d) + var(--p)));
+  font: calc(17.5 * var(--u))/.8 Jersey, monospace;
+}
+button span { translate: 0 calc(var(--d) - 1.2 * var(--p)); }
+/* Glanzlicht: vier Pixel als Treppe */
+button::before {
+  content: "";
+  position: absolute;
+  left: calc(2 * var(--p));
+  top: calc(4 * var(--p) + var(--d));
+  width: var(--p);
+  height: var(--p);
+  background: #fff;
+  box-shadow: 0 var(--p) #fff, var(--p) calc(-1 * var(--p)) #fff, calc(2 * var(--p)) calc(-2 * var(--p)) #fff, calc(3 * var(--p)) calc(-2 * var(--p)) #fff;
+}
+button:nth-of-type(2) { --face: #ffc80f; --side: #b27f05; }
+button:nth-of-type(3) { --face: #5cf08c; --side: #2c8c4e; }
+button:nth-of-type(4) { --face: #00dcff; --side: #0788a0; }
+button:nth-of-type(5) { --face: #7f89ff; --side: #474fae; }
+button:nth-of-type(6) { --face: #ff62b0; --side: #a83672; }
+button:nth-of-type(7) { --face: #fdeed4; --side: #c4b492; font-size: calc(28 * var(--u)); }
+button:nth-of-type(7)::before { display: none; }
+button:nth-of-type(7) span::before {
+  content: "";
+  display: inline-block;
+  width: .33em;
+  height: .5em;
+  margin-right: .2em;
+  background: currentColor;
+  clip-path: polygon(0 0, 33.4% 0, 33.4% 20%, 66.7% 20%, 66.7% 40%, 100% 40%, 100% 60%, 66.7% 60%, 66.7% 80%, 33.4% 80%, 33.4% 100%, 0 100%);
+}
+button.on { --face: #fff; }
+button:nth-of-type(7).on { --face: #ffc80f; }
+button.down { --d: calc(2 * var(--p)); }

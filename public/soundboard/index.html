@@ -1,199 +1,25 @@
 <!doctype html>
-<html lang="gsw-CH">
+<html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>i han u huara gera piar</title>
-<meta name="theme-color" content="#e6e6e6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6'%3E%3Cpath fill='%23e6e6e6' d='M0 0h1v4H0z'/%3E%3Cpath fill='%23e6e600' d='M1 0h1v4H1z'/%3E%3Cpath fill='%2300dce6' d='M2 0h1v4H2z'/%3E%3Cpath fill='%2300d92b' d='M3 0h1v4H3z'/%3E%3Cpath fill='%23e632e6' d='M4 0h1v4H4z'/%3E%3Cpath fill='%23f53226' d='M5 0h1v4H5z'/%3E%3Cpath fill='%231414dc' d='M0 4h6v2H0z'/%3E%3C/svg%3E">
-<link rel="preload" href="bedstead.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-/* Bedstead: Teletext-Zeichensatz (SAA5050), CC0, https://bjh21.me.uk/bedstead/ */
-@font-face {
-  font-family: Bedstead;
-  src: url(bedstead.woff2) format("woff2");
-  font-display: block;
-}
-
-* { box-sizing: border-box; margin: 0; }
-
-html {
-  background: #1414dc;
-  overscroll-behavior: none;
-  -webkit-text-size-adjust: 100%;
-}
-
-/* TV-Testbild: sechs Farbbalken, darunter ein Streifen */
-main {
-  display: grid;
-  grid-template: minmax(0, 2fr) minmax(0, 1fr) / repeat(6, minmax(0, 1fr));
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-}
-
-h1 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-button {
-  --bar: #e6e6e6;
-  --ink: #000;
-  display: grid;
-  place-content: center;
-  min-width: 0;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: var(--bar);
-  color: var(--ink);
-  font: min(4.6vw, 16vh)/1 Bedstead, monospace;
-  cursor: pointer;
-  touch-action: manipulation;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  -webkit-tap-highlight-color: transparent;
-}
-button:nth-of-type(2) { --bar: #e6e600; }
-button:nth-of-type(3) { --bar: #00dce6; }
-button:nth-of-type(4) { --bar: #00d92b; }
-button:nth-of-type(5) { --bar: #e632e6; }
-button:nth-of-type(6) { --bar: #f53226; }
-button:nth-of-type(7) {
-  --bar: #1414dc;
-  --ink: #fff;
-  grid-column: 1 / -1;
-  padding: .1em 0 env(safe-area-inset-bottom);
-  font-size: min(22vw, 32vh);
-}
-
-/* Jedes Zeichen hat links eine leere Pixelspalte */
-span { margin-left: -.1em; }
-
-/* Solange der Sound läuft, ist der Balken invertiert */
-button.on { background: var(--ink); color: var(--bar); }
-button:active span { translate: 0 .1em; }
-
-button:focus-visible {
-  outline: 6px solid currentColor;
-  outline-offset: -14px;
-}
-
-/* Hochformat (Handy): Balken liegen quer, der Satz liest sich von oben nach unten */
-@media (max-aspect-ratio: 1/1) {
-  main { grid-template: repeat(6, minmax(0, 1fr)) minmax(0, 2fr) / minmax(0, 1fr); }
-  button { font-size: min(18vw, 9vh); }
-  button:first-of-type { padding-top: env(safe-area-inset-top); }
-  button:nth-of-type(7) { font-size: min(25vw, 20vh); }
-}
-
-/* Windows-Kontrastmodus: Farben fallen weg, also Rahmen zeigen */
-@media (forced-colors: active) {
-  button { border: 1px solid ButtonText; }
-  button.on { background: Highlight; color: HighlightText; forced-color-adjust: none; }
-}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>piar.li</title>
+<!-- Alte Adresse des Soundboards, damit verschickte Links weiter gehen -->
+<meta http-equiv="refresh" content="0; url=/">
+<link rel="canonical" href="https://piar.li/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="piar.li">
+<meta property="og:title" content="i ha u huara gera piar">
+<meta property="og:description" content="JOLECK">
+<meta property="og:url" content="https://piar.li/">
+<meta property="og:image" content="https://piar.li/vorschau.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Winkender Bierhumpen neben dem Schriftzug piar.li">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body ontouchstart="">
-<main>
-  <h1>Soundboard</h1>
-  <button type="button" data-sound="i"><span>i</span></button>
-  <button type="button" data-sound="han"><span>han</span></button>
-  <button type="button" data-sound="u"><span>u</span></button>
-  <button type="button" data-sound="huara"><span>huara</span></button>
-  <button type="button" data-sound="gera"><span>gera</span></button>
-  <!-- Aufnahme ist ca. 8 dB leiser als die anderen -->
-  <button type="button" data-sound="piar" data-gain="2.35"><span>piar</span></button>
-  <button type="button" data-sound="joleck"><span>JOLECK</span></button>
-</main>
-
-<script>
-// Ohne das bleibt es auf dem iPhone stumm, wenn der Lautlos-Schalter an ist
-if (navigator.audioSession) navigator.audioSession.type = 'playback';
-
-const ctx = new AudioContext({ latencyHint: 'interactive' });
-
-// Viele Sounds übereinander wären zu laut und würden kratzen
-const limiter = new DynamicsCompressorNode(ctx, { threshold: -3, knee: 0, ratio: 20, attack: 0.001, release: 0.1 });
-limiter.connect(ctx.destination);
-
-// Angetippt, aber noch nicht hörbar: Browser geben Ton erst nach der ersten Geste frei,
-// und beim allerersten Tippen kann ein Sound noch am Laden sein.
-const waiting = new Set();
-
-function flush() {
-  if (ctx.state !== 'running') return;
-  for (const pad of waiting) {
-    if (!pad.buffer) continue;
-    waiting.delete(pad);
-    play(pad);
-  }
-}
-
-function wake() {
-  if (ctx.state !== 'running') ctx.resume().then(flush, () => {});
-}
-
-function hit(pad) {
-  waiting.add(pad);
-  if (!pad.buffer) load(pad);
-  wake();
-  flush();
-}
-
-// Jeder Klick ist eine eigene Stimme: beim Spammen überlagern sich die Sounds
-function play(pad) {
-  const source = new AudioBufferSourceNode(ctx, { buffer: pad.buffer });
-  source.connect(pad.output);
-  source.onended = () => {
-    pad.voices--;
-    pad.button.classList.toggle('on', pad.voices > 0);
-  };
-  source.start();
-  pad.voices++;
-  pad.button.classList.add('on');
-}
-
-// Alles vorab laden und dekodieren, damit beim Klick nichts mehr zu tun ist.
-// Schlägt es fehl (Funkloch), versucht es der nächste Klick nochmals.
-function load(pad) {
-  pad.loading ??= fetch(`sounds/${pad.button.dataset.sound}.mp3`)
-    .then(res => res.ok ? res.arrayBuffer() : Promise.reject(res.status))
-    .then(data => ctx.decodeAudioData(data))
-    .then(buffer => { pad.buffer = buffer; flush(); })
-    .catch(() => { pad.loading = null; waiting.delete(pad); });
-}
-
-for (const button of document.querySelectorAll('button')) {
-  const output = new GainNode(ctx, { gain: Number(button.dataset.gain ?? 1) });
-  output.connect(limiter);
-  const pad = { button, output, buffer: null, voices: 0, loading: null };
-  load(pad);
-
-  // Beim Drücken abspielen, nicht erst beim Loslassen
-  let pressed = false;
-  button.addEventListener('pointerdown', event => {
-    if (event.button !== 0) return;
-    pressed = true;
-    hit(pad);
-  });
-  // Tastatur und Screenreader lösen nur einen Klick aus
-  button.addEventListener('click', event => {
-    if (!pressed || event.detail === 0) hit(pad);
-    pressed = false;
-  });
-}
-
-// Bei Touch zählt erst das Loslassen als Geste, die Ton freigibt
-addEventListener('pointerup', wake);
-addEventListener('click', wake);
-ctx.addEventListener('statechange', flush);
-</script>
+<body>
+<a href="/">piar.li</a>
 </body>
 </html>

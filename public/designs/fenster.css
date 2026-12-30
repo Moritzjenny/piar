@@ -1,0 +1,96 @@
+/* Fenster: Büro-PC von 1995 */
+:root {
+  --grey: #c0c0c0;
+  --b: calc(.75 * var(--u)); /* Kantenbreite */
+  --dot: #fff;
+  background: #04797c;
+}
+[data-for~=fenster] { display: block; }
+
+main {
+  position: relative;
+  width: calc(96 * var(--u));
+  padding: calc(14 * var(--u) + env(safe-area-inset-top)) calc(3 * var(--u)) calc(3.5 * var(--u));
+}
+/* Das Fenster selbst, darüber bleibt Platz für die Wolken */
+main::before {
+  content: "";
+  position: absolute;
+  inset: calc(12 * var(--u) + env(safe-area-inset-top)) 0 0;
+  border: var(--b) solid;
+  border-color: #fff #5c5c5c #5c5c5c #fff;
+  outline: calc(.4 * var(--u)) solid #101010;
+  background: var(--grey);
+}
+.wolke { position: absolute; width: calc(21 * var(--u)); top: calc(-12 * var(--u)); left: calc(7 * var(--u)); animation: ziehen 40s steps(60) infinite alternate; }
+.wolke + .wolke { top: calc(-8.5 * var(--u)); left: auto; right: calc(2 * var(--u)); animation-direction: alternate-reverse; }
+@keyframes ziehen { to { translate: calc(12 * var(--u)); } }
+
+h1 {
+  display: flex;
+  align-items: center;
+  height: calc(12 * var(--u));
+  padding: 0 calc(1.6 * var(--u));
+  background: #0000a8;
+  color: #fff;
+  font: calc(13.5 * var(--u))/1 Jersey, monospace;
+}
+.icon { width: calc(8 * var(--u)); margin-right: calc(3 * var(--u)); }
+.zu {
+  margin-left: auto;
+  width: calc(8.6 * var(--u));
+  height: calc(8.6 * var(--u));
+  border: calc(.6 * var(--u)) solid;
+  border-color: #fff #5c5c5c #5c5c5c #fff;
+  background:
+    linear-gradient(45deg, #0000 44%, #000 44% 56%, #0000 56%) center / 62% 62% no-repeat,
+    linear-gradient(-45deg, #0000 44%, #000 44% 56%, #0000 56%) center / 62% 62% no-repeat,
+    var(--grey);
+}
+.screen {
+  position: relative;
+  height: calc(29 * var(--u));
+  margin-top: calc(2.5 * var(--u));
+  border: var(--b) solid;
+  border-color: #5c5c5c #fff #fff #5c5c5c;
+  background: #000;
+}
+.screen canvas { --dots: 0; display: block; width: 100%; height: 100%; color: #7dfa00; }
+.screen .gsicht { position: absolute; left: 50%; top: 0; width: calc(27 * var(--u)); height: 100%; padding: calc(1.6 * var(--u)) 0; translate: -48%; background: #000; }
+.mund { transform-box: fill-box; }
+.playing .mund { animation: singen .2s steps(1) infinite; }
+@keyframes singen { 50% { scale: 1 .34; } }
+
+.pads { gap: calc(3 * var(--u)); padding-top: calc(3.5 * var(--u)); }
+button {
+  --ink: #000;
+  border: var(--b) solid;
+  border-color: #fff #5c5c5c #5c5c5c #fff;
+  outline: calc(.4 * var(--u)) solid #101010;
+  background: var(--grey);
+  font: calc(18 * var(--u))/.8 Jersey, monospace;
+}
+button:focus-visible { outline: 2px dotted; outline-offset: -8px; }
+button:last-of-type { --ink: #fff; background: #0000a8; font-size: calc(27 * var(--u)); }
+button:last-of-type::before { content: ""; position: absolute; inset: calc(1 * var(--u)); border: calc(.8 * var(--u)) dotted #fff; }
+button.on { background: #fff; color: #0000a8; }
+button:last-of-type.on { background: #7dfa00; color: #000; }
+button.down { border-color: #5c5c5c #fff #fff #5c5c5c; }
+button.down span { translate: calc(.8 * var(--u)) calc(.8 * var(--u)); }
+
+.hand {
+  position: absolute;
+  z-index: 3;
+  grid-area: var(--last);
+  right: calc(-1 * var(--u));
+  bottom: calc(-7 * var(--u));
+  width: calc(15 * var(--u));
+  pointer-events: none;
+}
+:root:has(button:last-of-type.down) .hand { translate: calc(-1 * var(--u)) calc(-1 * var(--u)); }
+
+@media (min-aspect-ratio: 5/4) and (max-height: 540px) {
+  main { padding: calc(3.5 * var(--u)); }
+  main::before { inset: 0; }
+  .wolke { display: none; }
+}

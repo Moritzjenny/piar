@@ -1,0 +1,64 @@
+/* Maskottchen: Bierhumpen im Gummiarm-Stil, winkt und hüpft mit */
+:root {
+  --green: #0a2e19;
+  --cream: #fce9c8;
+  --dot: var(--green);
+  background: #fbb916;
+}
+.humpen, .schrift-gelb { display: block; }
+.name { position: absolute; clip-path: inset(50%); }
+
+main { padding: calc(3 * var(--u) + env(safe-area-inset-top)) calc(3 * var(--u)) calc(3 * var(--u)); }
+.humpen { width: calc(58 * var(--u)); margin: 0 auto calc(-4 * var(--u)); }
+.schrift-gelb { width: calc(78 * var(--u)); margin: 0 auto calc(3 * var(--u)); }
+
+.humpen g { transform-box: view-box; }
+.koerper { transform-origin: 700px 1060px; }
+.arm { transform-origin: 1000px 520px; animation: gruezi 7s 1s infinite; }
+.spritzer { transform-origin: 330px 330px; }
+.playing .koerper { animation: huepf .34s infinite; }
+.playing .arm { animation: wink .34s infinite; }
+.playing .spritzer { animation: spritz .34s infinite; }
+@keyframes gruezi { 0%, 14%, 100% { rotate: 0deg; } 3%, 9% { rotate: 12deg; } 6%, 12% { rotate: -5deg; } }
+@keyframes wink { 0%, 100% { rotate: -7deg; } 50% { rotate: 16deg; } }
+@keyframes huepf { 0%, 100% { transform: scale(1.03, .95) rotate(-1.5deg); } 50% { transform: translateY(-34px) scale(.98, 1.03) rotate(1.5deg); } }
+@keyframes spritz { 0% { scale: .7; opacity: 1; } 100% { scale: 1.25; opacity: 1; } }
+
+.pads { gap: calc(4.6 * var(--u)) calc(3 * var(--u)); padding-bottom: calc(2 * var(--u)); }
+button {
+  --ink: var(--green);
+  border: calc(1 * var(--u)) solid var(--green);
+  border-radius: calc(5 * var(--u));
+  background: var(--cream);
+  box-shadow: 0 calc(2.2 * var(--u)) 0 var(--green);
+  font: calc(12 * var(--u))/1 Caprasimo, "Cooper Black", serif;
+  transition: translate .12s cubic-bezier(.3, 2.2, .5, 1), box-shadow .12s cubic-bezier(.3, 2.2, .5, 1);
+}
+button:last-of-type {
+  --ink: var(--cream);
+  background: var(--green);
+  font-size: calc(15 * var(--u));
+}
+button.on { background: var(--green); color: var(--cream); }
+button:last-of-type.on { background: #e23a1c; }
+button.down {
+  translate: 0 calc(1.9 * var(--u));
+  box-shadow: 0 calc(.3 * var(--u)) 0 var(--green);
+  transition-duration: 0s;
+}
+
+/* Strahlen links und rechts von JOLECK */
+button:last-of-type span { display: flex; align-items: center; gap: calc(2.5 * var(--u)); }
+button:last-of-type span::before, button:last-of-type span::after {
+  content: "";
+  --strahlen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 42'%3E%3Cpath d='M6 5l19 10M3 21h19M6 37l19-10' fill='none' stroke='%23000' stroke-width='4.4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  width: .62em;
+  height: .87em;
+  background: currentColor;
+  -webkit-mask: var(--strahlen);
+  mask: var(--strahlen);
+}
+button:last-of-type span::after { scale: -1 1; }
+button:last-of-type.on span::before { animation: strahl .2s infinite; }
+button:last-of-type.on span::after { animation: strahl .2s infinite; }
+@keyframes strahl { 50% { translate: 0 -.08em; } }

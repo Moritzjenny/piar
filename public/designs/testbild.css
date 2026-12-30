@@ -1,0 +1,37 @@
+/* Testbild: sechs Farbbalken, darunter ein Streifen. Schrift: Teletext (Bedstead) */
+:root { background: #1414dc; }
+main { display: block; width: auto !important; height: 100%; padding: 0; }
+header { position: absolute; clip-path: inset(50%); }
+.pads { height: 100%; grid-template: minmax(0, 2fr) minmax(0, 1fr) / repeat(6, minmax(0, 1fr)); }
+
+button {
+  --bar: #e6e6e6;
+  --ink: #000;
+  background: var(--bar);
+  font: min(4.6vw, 16vh)/1 Bedstead, monospace;
+}
+button:nth-of-type(2) { --bar: #e6e600; }
+button:nth-of-type(3) { --bar: #00dce6; }
+button:nth-of-type(4) { --bar: #00d92b; }
+button:nth-of-type(5) { --bar: #e632e6; }
+button:nth-of-type(6) { --bar: #f53226; }
+button:nth-of-type(7) {
+  --bar: #1414dc;
+  --ink: #fff;
+  padding-bottom: calc(var(--foot) - 22px);
+  font-size: min(22vw, 30vh);
+}
+button span { margin-left: -.1em; } /* jedes Zeichen hat links eine leere Pixelspalte */
+
+/* Solange der Sound läuft, ist der Balken invertiert */
+button.on { background: var(--ink); color: var(--bar); }
+button.down span { translate: 0 .1em; }
+:root:has(button:last-of-type.on) { --dot: #1414dc; }
+
+/* Hochformat (Handy): Balken liegen quer, der Satz liest sich von oben nach unten */
+@media (max-aspect-ratio: 1/1) {
+  .pads { grid-template: repeat(6, minmax(0, 1fr)) minmax(0, 2fr) / minmax(0, 1fr); }
+  button { font-size: min(18vw, 9vh); }
+  button:first-of-type { padding-top: env(safe-area-inset-top); }
+  button:nth-of-type(7) { font-size: min(25vw, 20vh); }
+}

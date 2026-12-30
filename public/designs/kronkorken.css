@@ -1,0 +1,68 @@
+/* Kronkorken: Bierharass von oben, die Deckel sind echt 3D (tasten3d.js) */
+:root {
+  --dot: #cfe3c8;
+  background: #0b2a12;
+}
+.schrift-harass { display: block; }
+
+main {
+  position: relative;
+  width: calc(98 * var(--u));
+  height: calc(100% - var(--foot) - 2 * var(--u));
+  margin-top: calc(2 * var(--u));
+  padding: calc(4.6 * var(--u) + env(safe-area-inset-top)) calc(5.6 * var(--u)) calc(5 * var(--u));
+  border-radius: calc(6 * var(--u));
+  background: radial-gradient(120% 90% at 40% 10%, #1f5a2b, #164721 55%, #0f3719);
+  box-shadow:
+    inset 0 calc(.6 * var(--u)) calc(.5 * var(--u)) #4c8a55,
+    inset 0 calc(-.9 * var(--u)) calc(.8 * var(--u)) #072010,
+    inset 0 0 0 calc(2.2 * var(--u)) #17491f,
+    inset 0 0 calc(.6 * var(--u)) calc(2.9 * var(--u)) #082411,
+    inset 0 0 0 calc(3.2 * var(--u)) #2f6e3a;
+}
+.name { position: absolute; clip-path: inset(50%); }
+.schrift-harass { width: calc(58 * var(--u)); margin: 0 auto calc(.5 * var(--u)); }
+
+.pads { grid-template-rows: repeat(3, minmax(0, 1fr)) minmax(0, .58fr); gap: 0; }
+/* Vertiefungen unter den Deckeln */
+.pads::before {
+  content: "";
+  position: absolute;
+  grid-area: var(--keys);
+  inset: 0;
+  background: radial-gradient(circle closest-side, #041a08 70%, #0a2a11 90%, #2d6b38 97%, #0000 100%) 0 0 / 50% 33.334%;
+}
+button {
+  --shape: korken;
+  --ink: #0f4220;
+  --key: #ecdfc2;
+  --metal: .8;
+  --loose: 1;
+  background: radial-gradient(circle closest-side, var(--key) 78%, #a8977a 92%, #0000 95%);
+  font: calc(9.4 * var(--u))/1 Caprasimo, "Cooper Black", serif;
+  letter-spacing: -.01em;
+}
+button:nth-of-type(4) { font-size: calc(7.7 * var(--u)); }
+button:nth-of-type(6) { --key: #f4b91a; }
+button:last-of-type {
+  --shape: schild;
+  --ink: #f8ecd2;
+  --key: #b5161f;
+  --metal: .25;
+  --loose: 0;
+  --bevel: .07;
+  --radius: .2;
+  margin-top: calc(2 * var(--u));
+  border-radius: calc(4 * var(--u));
+  background: var(--key);
+  font-size: calc(14 * var(--u));
+}
+button.down span { translate: 0 .05em; }
+
+@media (min-aspect-ratio: 5/4) and (max-height: 540px) {
+  .pads { grid-template-rows: repeat(2, minmax(0, 1fr)) minmax(0, .8fr); }
+  .pads::before { background-size: 33.334% 50%; }
+  button:nth-of-type(n) { font-size: calc(7.6 * var(--u)); }
+  button:nth-of-type(4) { font-size: calc(6.4 * var(--u)); }
+  button:last-of-type { font-size: calc(13 * var(--u)); }
+}

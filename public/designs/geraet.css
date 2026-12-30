@@ -1,0 +1,116 @@
+/* Gerät: beiges Gehäuse mit Leuchtanzeige, die Tasten sind echt 3D (tasten3d.js) */
+:root {
+  --dot: #4d4034;
+  background: #cbbfb2;
+}
+[data-for~=geraet] { display: block; }
+
+main {
+  width: calc(98 * var(--u));
+  height: calc(100% - var(--foot) - 2 * var(--u));
+  margin-top: calc(2 * var(--u));
+  padding: calc(4 * var(--u) + env(safe-area-inset-top)) calc(4.5 * var(--u)) calc(4 * var(--u));
+  border-radius: calc(7 * var(--u));
+  background: linear-gradient(100deg, #efe3cb, #e0d1b3 30%, #d8c7a6 75%, #c5b390);
+  box-shadow:
+    inset calc(.5 * var(--u)) calc(.7 * var(--u)) calc(.8 * var(--u)) #fff8e6,
+    inset calc(-.7 * var(--u)) calc(-1 * var(--u)) calc(1.4 * var(--u)) #8f7c5c,
+    0 calc(1 * var(--u)) calc(4 * var(--u)) #0005;
+}
+
+header {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: calc(4 * var(--u));
+}
+h1 {
+  padding-left: calc(3 * var(--u));
+  color: #15110d;
+  font: 850 calc(17.5 * var(--u))/1 Archivo, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.065em;
+  transform: skewX(-13deg);
+}
+.led {
+  width: calc(6.4 * var(--u));
+  height: calc(6.4 * var(--u));
+  border: calc(.7 * var(--u)) solid #bda988;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 38%, #ff8a5c, #e8330c 45%, #8d1a04);
+  box-shadow: 0 0 calc(1 * var(--u)) #e8330c66, 0 calc(.3 * var(--u)) 0 #fff6;
+}
+.playing .led {
+  background: radial-gradient(circle at 42% 38%, #fff2d8, #ff5a24 45%, #e8330c);
+  box-shadow: 0 0 calc(4 * var(--u)) calc(1 * var(--u)) #ff4a14;
+}
+.grille {
+  --hole: radial-gradient(circle, #1a130c 0 34%, #0000 40%);
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+  border-radius: 50%;
+  background: var(--hole) 0 0 / calc(3.66 * var(--u)) calc(3.66 * var(--u)),
+              var(--hole) calc(1.83 * var(--u)) calc(1.83 * var(--u)) / calc(3.66 * var(--u)) calc(3.66 * var(--u));
+  clip-path: circle(48%);
+}
+.screen {
+  position: relative;
+  grid-column: 1 / -1;
+  height: calc(27 * var(--u));
+  padding: calc(2 * var(--u)) calc(5 * var(--u));
+  border-radius: calc(4 * var(--u));
+  background: linear-gradient(#17120e, #0a0806);
+  box-shadow:
+    0 0 0 calc(.9 * var(--u)) #2a2118,
+    0 0 0 calc(1.6 * var(--u)) #a8946f,
+    0 calc(2.2 * var(--u)) calc(.4 * var(--u)) #fff5dc88,
+    inset 0 calc(1 * var(--u)) calc(3 * var(--u)) #000;
+}
+.screen canvas { --dots: 1; display: block; width: 100%; height: 100%; color: #ff8a1c; filter: drop-shadow(0 0 calc(1 * var(--u)) #ff6a00aa); }
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(170deg, #fff2 0 22%, #fff0 45%);
+}
+
+.pads { gap: calc(.9 * var(--u)); margin: calc(5.5 * var(--u)) calc(.8 * var(--u)) calc(.8 * var(--u)); }
+/* Schächte, in denen die Tasten sitzen */
+.pads::before, .pads::after {
+  content: "";
+  position: absolute;
+  grid-area: var(--keys);
+  inset: calc(-1.4 * var(--u));
+  border-radius: calc(3.4 * var(--u));
+  background: #1c140d;
+  box-shadow:
+    inset 0 calc(1 * var(--u)) calc(2 * var(--u)) #000,
+    0 calc(-.5 * var(--u)) calc(.6 * var(--u)) #8b7857,
+    0 calc(.6 * var(--u)) calc(.5 * var(--u)) #fff7e2;
+}
+.pads::after { grid-area: var(--last); top: calc(2.6 * var(--u)); }
+
+button {
+  --ink: #17120e;
+  --key: #dccdae;
+  --bevel: .115;
+  --dish: .26;
+  --radius: .1;
+  border-radius: calc(2.6 * var(--u));
+  background: linear-gradient(#f3e8d0, var(--key) 30%, #b3a07c);
+  font: 850 calc(11 * var(--u))/1 Archivo, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.03em;
+}
+button:last-of-type {
+  --key: #ea3b12;
+  --arrow: .62;
+  margin-top: calc(4 * var(--u));
+  background: linear-gradient(#ff6a3c, var(--key) 30%, #a02203);
+  font-size: calc(13.5 * var(--u));
+}
+button.down { filter: brightness(.82); }
+.solid button.down { filter: none; }
+
+@media (min-aspect-ratio: 5/4) and (max-height: 540px) {
+  .pads { margin: calc(1.4 * var(--u)); }
+}
