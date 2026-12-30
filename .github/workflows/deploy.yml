@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Hochladen
         env:
@@ -40,7 +40,8 @@ jobs:
 
       - name: Von aussen prüfen
         run: |
-          curl -fsSL --retry 3 https://piar.li/ | grep -q 'JOLECK'
+          get() { curl -fsSL --connect-timeout 10 --retry 5 --retry-all-errors "$1"; }
+          get https://piar.li/ | grep -q 'JOLECK'
           for f in public/sounds/*.mp3; do
-            curl -fsS "https://piar.li/sounds/$(basename "$f")" | cmp - "$f"
+            get "https://piar.li/sounds/$(basename "$f")" | cmp - "$f"
           done
