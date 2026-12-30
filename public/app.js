@@ -236,4 +236,6 @@ for (const radio of radios) {
   });
 }
 mark();
-start(root.dataset.design);
+// Safari führt dieses Skript manchmal aus, bevor das CSS des Designs da ist
+if (sheet.sheet) start(root.dataset.design);
+else sheet.addEventListener('load', () => { if (sheet.isConnected) start(root.dataset.design); }, { once: true });
