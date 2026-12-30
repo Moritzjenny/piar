@@ -1,0 +1,46 @@
+# Jeder Push auf main: public/ per SSH zu Hostpoint laden, von aussen prüfen.
+# Secrets:   DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS
+# Variables: DEPLOY_HOST, DEPLOY_USER, DEPLOY_PATH (muss auf /piar.li enden)
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hochladen
+        env:
+          HOST: ${{ vars.DEPLOY_HOST }}
+          USER_NAME: ${{ vars.DEPLOY_USER }}
+          TARGET: ${{ vars.DEPLOY_PATH }}
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          # Auf dem Server liegen noch andere Websites: nie in einen anderen Ordner schreiben
+          case "$TARGET" in */piar.li) ;; *) echo "DEPLOY_PATH muss auf /piar.li enden"; exit 1 ;; esac
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$KEY" > ~/.ssh/deploy_key)
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -az --delete --exclude '.well-known/' \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            public/ "$USER_NAME@$HOST:$TARGET/"
+
+      - name: Von aussen prüfen
+        run: |
+          curl -fsSL --retry 3 https://piar.li/soundboard | grep -q 'JOLECK'
+          for f in public/soundboard/sounds/*.mp3; do
+            curl -fsS "https://piar.li/soundboard/sounds/$(basename "$f")" | cmp - "$f"
+          done
