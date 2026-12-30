@@ -1,8 +1,11 @@
-@font-face { font-family: Bedstead; src: url(../fonts/bedstead.woff2) format("woff2"); font-display: block; }
-@font-face { font-family: Archivo; src: url(../fonts/archivo.woff2) format("woff2"); font-weight: 850; font-display: block; }
-@font-face { font-family: Caprasimo; src: url(../fonts/caprasimo.woff2) format("woff2"); font-display: block; }
-@font-face { font-family: Outfit; src: url(../fonts/outfit.woff2) format("woff2"); font-weight: 900; font-display: block; }
-@font-face { font-family: Jersey; src: url(../fonts/jersey10.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: Bedstead; src: url(../fonts/bedstead.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Archivo; src: url(../fonts/archivo.woff2) format("woff2"); font-weight: 850; font-display: swap; }
+@font-face { font-family: Caprasimo; src: url(../fonts/caprasimo.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Outfit; src: url(../fonts/outfit.woff2) format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: Jersey; src: url(../fonts/jersey10.woff2) format("woff2"); font-display: swap; }
+
+/* Bis Jersey da ist: normale Schrift, auf dessen schmale Breite verkleinert */
+@font-face { font-family: "Jersey Ersatz"; src: local("Arial Bold"), local("Arial"), local("Roboto"); size-adjust: 72%; }
 
 * { box-sizing: border-box; margin: 0; }
 

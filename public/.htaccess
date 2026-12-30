@@ -1,0 +1,8 @@
+# Immer nachfragen, ob es etwas Neues gibt (kostet dank ETag fast nichts).
+# Sonst mischt ein Handy nach einem Deploy alte und neue Dateien.
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache"
+  <FilesMatch "\.(mp3|woff2)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>

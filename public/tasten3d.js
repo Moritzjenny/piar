@@ -143,7 +143,10 @@ function drawLabel(button, style, w, h, scale) {
     const inset = h * 0.13;
     g.lineWidth = h * 0.022;
     g.beginPath();
-    g.roundRect(-w / 2 + inset, -h / 2 + inset, w - 2 * inset, h - 2 * inset, h * 0.1);
+    const x = w / 2 - inset, y = h / 2 - inset, r = h * 0.1;
+    g.moveTo(0, -y);
+    for (const [ax, ay, bx, by] of [[x, -y, x, 0], [x, y, 0, y], [-x, y, -x, 0], [-x, -y, 0, -y]]) g.arcTo(ax, ay, bx, by, r);
+    g.closePath();
     g.stroke();
   }
   g.font = `${style.fontWeight} ${size}px ${style.fontFamily}`;
@@ -167,6 +170,7 @@ function drawLabel(button, style, w, h, scale) {
 }
 
 let canvas, gl, at, program;
+let owner; // welches Design die Leinwand gerade braucht
 
 function setup() {
   canvas = document.createElement('canvas');
@@ -195,11 +199,12 @@ export async function solids(design, board, buttons) {
   // Im Kontrastmodus von Windows zählen klare Rahmen, nicht 3D: dann bleibt es beim CSS
   if (matchMedia('(forced-colors: active)').matches) return;
   if (!program && !setup()) return;
+  const me = owner = {};
   const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const first = getComputedStyle(buttons[0]);
   await document.fonts.load(`${first.fontWeight} 20px ${first.fontFamily}`).catch(() => {});
-  if (root.dataset.design !== design) return;
+  if (owner !== me || root.dataset.design !== design) return;
 
   const abort = new AbortController();
   const keys = buttons.map(button => ({ button, x: 0, v: 0, lit: 0, tilt: [0, 0], spin: 0, turn: 0 }));
@@ -320,17 +325,34 @@ export async function solids(design, board, buttons) {
   resize.observe(board);
   canvas.addEventListener('webglcontextlost', () => { root.classList.remove('solid'); program = null; }, { signal: abort.signal });
 
-  board.prepend(canvas);
-  build();
-  root.classList.add('solid');
+  // Zeichnet die Grafikeinheit nicht jede Taste, bleibt es bei der CSS-Version
+  function complete() {
+    const pixel = new Uint8Array(4);
+    return keys.every(({ mid }) => {
+      gl.readPixels((size[0] / 2 + mid[0]) * scale, (size[1] / 2 + mid[1]) * scale, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      return pixel[3] > 0;
+    });
+  }
 
-  return () => {
+  const stop = () => {
     abort.abort();
     cancelAnimationFrame(frame);
     classes.disconnect();
     resize.disconnect();
-    canvas.remove();
-    root.classList.remove('solid');
+    if (owner === me) {
+      canvas.remove();
+      root.classList.remove('solid');
+    }
     for (const key of keys) { gl.deleteBuffer(key.points); gl.deleteBuffer(key.faces); gl.deleteTexture(key.label); }
   };
+
+  try {
+    board.prepend(canvas);
+    build();
+    if (!complete()) throw new Error('unvollständig');
+  } catch {
+    return stop();
+  }
+  root.classList.add('solid');
+  return stop;
 }

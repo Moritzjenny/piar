@@ -33,7 +33,7 @@ h1 {
   padding: 0 calc(1.6 * var(--u));
   background: #0000a8;
   color: #fff;
-  font: calc(13.5 * var(--u))/1 Jersey, monospace;
+  font: calc(13.5 * var(--u))/1 Jersey, "Jersey Ersatz", sans-serif;
 }
 .icon { width: calc(8 * var(--u)); margin-right: calc(3 * var(--u)); }
 .zu {
@@ -68,7 +68,7 @@ button {
   border-color: #fff #5c5c5c #5c5c5c #fff;
   outline: calc(.4 * var(--u)) solid #101010;
   background: var(--grey);
-  font: calc(18 * var(--u))/.8 Jersey, monospace;
+  font: calc(18 * var(--u))/.8 Jersey, "Jersey Ersatz", sans-serif;
 }
 button:focus-visible { outline: 2px dotted; outline-offset: -8px; }
 button:last-of-type { --ink: #fff; background: #0000a8; font-size: calc(27 * var(--u)); }

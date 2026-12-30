@@ -19,7 +19,7 @@ header { text-align: center; }
 .funke.f4 { right: 8%; top: 38%; width: calc(5 * var(--u)); animation-delay: -1.8s; }
 .playing .funke { animation-duration: .4s; }
 @keyframes funkeln { 0%, 100% { scale: 1; } 40% { scale: .6; } 55% { scale: 0; } 70% { scale: .6; } }
-h1 { color: #fdeed4; font: calc(38 * var(--u))/.8 Jersey, monospace; }
+h1 { color: #fdeed4; font: calc(38 * var(--u))/.8 Jersey, "Jersey Ersatz", sans-serif; }
 
 .pads { gap: calc(3 * var(--u)); padding-top: calc(3 * var(--u)); }
 button {
@@ -39,7 +39,7 @@ button {
     var(--p) calc(100% - 2 * var(--p)), 0 calc(100% - 2 * var(--p)),
     0 calc(var(--d) + 2 * var(--p)), var(--p) calc(var(--d) + 2 * var(--p)),
     var(--p) calc(var(--d) + var(--p)), calc(2 * var(--p)) calc(var(--d) + var(--p)));
-  font: calc(17.5 * var(--u))/.8 Jersey, monospace;
+  font: calc(17.5 * var(--u))/.8 Jersey, "Jersey Ersatz", sans-serif;
 }
 button span { translate: 0 calc(var(--d) - 1.2 * var(--p)); }
 /* Glanzlicht: vier Pixel als Treppe */

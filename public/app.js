@@ -2,9 +2,10 @@
 
 const root = document.documentElement;
 const pads = [...document.querySelectorAll('.pads button')].map(button => ({
-  button, gain: Number(button.dataset.gain ?? 1), output: null, buffer: null, loading: null, voices: 0, since: 0, timer: 0,
+  button, gain: Number(button.dataset.gain ?? 1), output: null, buffer: null, asked: -Infinity, tries: 0, voices: 0, since: 0, timer: 0,
 }));
 
+const decoder = new OfflineAudioContext(1, 1, 48000);
 let ctx, analyser;
 let stale = false;  // Tonkanal hängt: bei der nächsten Geste durch einen neuen ersetzen
 const waiting = new Set(); // angetippt, aber noch nicht hörbar (Ton nicht freigegeben oder Sound lädt noch)
@@ -92,15 +93,23 @@ function count(pad, change) {
   root.classList.toggle('playing', pads.some(p => p.voices > 0));
 }
 
-// Alles vorab laden und dekodieren, damit beim Klick nichts mehr zu tun ist.
-// Schlägt es fehl (Funkloch), versucht es der nächste Klick nochmals.
-function load(pad) {
-  if (pad.buffer) return;
-  pad.loading ??= fetch(`sounds/${pad.button.dataset.sound}.mp3`)
-    .then(res => res.ok ? res.arrayBuffer() : Promise.reject(res.status))
-    .then(data => new OfflineAudioContext(1, 1, 48000).decodeAudioData(data))
-    .then(buffer => { pad.buffer = buffer; flush(); })
-    .catch(() => { pad.loading = null; });
+// Alles vorab laden und dekodieren, damit beim Klick nichts mehr zu tun ist. Im Handynetz bleibt eine
+// Anfrage auch mal hängen: dann von selbst nochmals, und beim Antippen sofort. Die erste Antwort gilt.
+async function load(pad) {
+  if (pad.buffer || performance.now() - pad.asked < 1500) return;
+  pad.asked = performance.now();
+  const again = pad.tries++ ? `?${pad.tries}` : ''; // andere Adresse, sonst wartet sie auf die hängende
+  const abort = new AbortController();
+  const timers = [setTimeout(() => { if (pad.tries < 8) load(pad); }, 4000), setTimeout(() => abort.abort(), 20000)];
+  try {
+    const res = await fetch(`sounds/${pad.button.dataset.sound}.mp3${again}`, { signal: abort.signal });
+    if (!res.ok) throw res.status;
+    const buffer = await decoder.decodeAudioData(await res.arrayBuffer());
+    pad.buffer ??= buffer;
+    clearTimeout(timers[0]);
+    flush();
+  } catch {} // der nächste Versuch läuft schon
+  clearTimeout(timers[1]);
 }
 
 open();
@@ -207,18 +216,38 @@ async function startWave(design) {
 let sheet = document.querySelector('link[href^="designs/"]:not([href*="basis"])');
 let coming = '';
 
+const styles = new Map();
+
+async function style(design) {
+  if (!styles.has(design)) {
+    const res = await fetch(`designs/${design}.css`);
+    if (!res.ok) throw res.status;
+    styles.set(design, await res.text());
+  }
+  return styles.get(design);
+}
+
 async function show(design) {
   coming = design;
-  const css = await fetch(`designs/${design}.css`).then(res => res.ok ? res.text() : null, () => null);
+  const css = await style(design).catch(() => null);
   if (coming !== design || root.dataset.design === design) return;
   if (css === null) return mark();
   for (const stop of running.splice(0)) stop.then(fn => fn?.());
+  root.classList.remove('solid');
   const next = document.createElement('style');
   next.textContent = css;
   sheet.replaceWith(next);
   sheet = next;
   root.dataset.design = design;
   start(design);
+}
+
+// Sind die Sounds da, die übrigen Designs im Hintergrund holen (zusammen ca. 40 KB)
+async function prepare() {
+  if (navigator.connection?.saveData) return;
+  if (!pads.every(pad => pad.buffer)) return setTimeout(prepare, 1000);
+  for (const radio of radios) await style(radio.value).catch(() => {});
+  for (const font of document.fonts) if (font.status === 'unloaded') await font.load().catch(() => {});
 }
 
 function start(design) {
@@ -239,3 +268,4 @@ mark();
 // Safari führt dieses Skript manchmal aus, bevor das CSS des Designs da ist
 if (sheet.sheet) start(root.dataset.design);
 else sheet.addEventListener('load', () => { if (sheet.isConnected) start(root.dataset.design); }, { once: true });
+setTimeout(prepare, 1000);
