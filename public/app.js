@@ -62,6 +62,7 @@ function flush() {
 }
 
 function hit(pad, x = 0, y = 0) {
+  if (pad.button.dataset.sound === 'piar') beerRain();
   if (!ctx) open();
   if (pad.buffer && ctx.state === 'running') {
     play(pad);
@@ -114,6 +115,45 @@ async function load(pad) {
 
 open();
 pads.forEach(load);
+
+// Piar-Regen -----------------------------------------------------------
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let rainLayer;
+
+function beerRain() {
+  if (reducedMotion.matches) return;
+  if (!rainLayer) {
+    rainLayer = document.createElement('div');
+    rainLayer.className = 'beer-rain';
+    rainLayer.setAttribute('aria-hidden', 'true');
+    document.body.append(rainLayer);
+  }
+
+  // Auch beim Spammen bleibt die Anzahl gleichzeitig sichtbarer Humpen begrenzt.
+  const count = 12;
+  while (rainLayer.childElementCount + count > 48) rainLayer.firstElementChild.remove();
+
+  const batch = document.createDocumentFragment();
+  for (let i = 0; i < count; i++) {
+    const mug = document.createElement('span');
+    const duration = 1200 + Math.random() * 900;
+    const delay = Math.random() * 380;
+    mug.textContent = '🍺';
+    mug.style.setProperty('--x', `${5 + (i + Math.random()) / count * 90}%`);
+    mug.style.setProperty('--size', `${26 + Math.random() * 30}px`);
+    mug.style.setProperty('--drift', `${(Math.random() - .5) * 100}px`);
+    mug.style.setProperty('--tilt', `${(Math.random() - .5) * 80}deg`);
+    mug.style.setProperty('--spin', `${(Math.random() - .5) * 240}deg`);
+    mug.style.setProperty('--duration', `${duration}ms`);
+    mug.style.setProperty('--delay', `${delay}ms`);
+    mug.addEventListener('animationend', () => mug.remove(), { once: true });
+    // Fallback, falls eine Animation vom Browser abgebrochen wird.
+    setTimeout(() => mug.remove(), duration + delay + 100);
+    batch.append(mug);
+  }
+  rainLayer.append(batch);
+}
 
 // Drücken und Streichen -------------------------------------------------
 

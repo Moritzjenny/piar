@@ -126,6 +126,30 @@ button:focus-visible { outline: 4px solid currentColor; outline-offset: -10px; }
   white-space: nowrap;
 }
 
+/* Piar-Regen: nur eine visuelle Ebene, Tasten und Designwahl bleiben bedienbar. */
+.beer-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.beer-rain span {
+  position: absolute;
+  top: -80px;
+  left: var(--x);
+  font: var(--size)/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  animation: beer-fall var(--duration) var(--delay) linear both;
+}
+@keyframes beer-fall {
+  from { transform: translate3d(-50%, 0, 0) rotate(var(--tilt)); }
+  to { transform: translate3d(calc(-50% + var(--drift)), calc(100vh + 100px), 0) rotate(var(--spin)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beer-rain { display: none; }
+}
+
 /* Handy im Querformat: Kopf links, Tasten rechts */
 @media (min-aspect-ratio: 5/4) and (max-height: 540px) {
   :root {
