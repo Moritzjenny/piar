@@ -41,7 +41,7 @@ jobs:
       - name: Von aussen prüfen
         run: |
           get() { curl -fsSL --connect-timeout 10 --retry 5 --retry-all-errors "$1"; }
-          get https://piar.li/ | grep -q 'JOLECK'
+          get https://piar.li/ | grep -q 'JOLEK'
           for f in public/sounds/*.mp3; do
             get "https://piar.li/sounds/$(basename "$f")" | cmp - "$f"
           done

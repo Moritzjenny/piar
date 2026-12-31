@@ -47,7 +47,7 @@ button.down {
   transition-duration: 0s;
 }
 
-/* Strahlen links und rechts von JOLECK */
+/* Strahlen links und rechts von JOLEK */
 button:last-of-type span { display: flex; align-items: center; gap: calc(2.5 * var(--u)); }
 button:last-of-type span::before, button:last-of-type span::after {
   content: "";
